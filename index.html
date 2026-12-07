@@ -702,7 +702,7 @@ function cartProd(){return cartItems().reduce((s,x)=>s+(+x.p.preco||0)*x.qty,0);
 function freteBox(){return +CONFIG.frete_brl||139.82;}
 function limiteUsd(){return +CONFIG.limite_usd||50;}
 function cartBoxes(){return Math.max(1,Math.ceil((cartUsd()/limiteUsd())||0));}
-function cartFrete(){return freteBox()*cartBoxes();}
+function cartFrete(){return 0;/* frete já incluso no preço de cada produto — não cobrar de novo */}
 function cartTotal(){return cartProd()+cartFrete();}
 function updateCartBtn(){const n=cartQty();const c=document.getElementById('cartCnt');if(c)c.textContent=n;const fab=document.getElementById('cartFab');if(fab)fab.classList.toggle('on',n>0);}
 function addToCart(id,qty,size){qty=qty||1;size=size||null;const e=CART.find(c=>c.id===id&&(c.size||null)===size);if(e)e.qty+=qty;else CART.push({id,qty,size});saveCart();updateCartBtn();toast('Adicionado ao pedido 🛒');openCart();}
@@ -716,13 +716,10 @@ function renderCart(){
   const pct=Math.min(100,usd/(lim*boxes)*100),over=usd>lim;
   const sk=s=>s?`'${String(s).replace(/'/g,"")}'`:'null';
   let h=items.map(x=>`<div class="ci"><img src="${img(x.p)}" onerror="imgErr(this,'x')" alt=""><div class="i"><div class="nm">${esc(x.p.nome)}</div>${x.size?`<div class="sz" style="font-size:12px;color:var(--muted);margin:2px 0">Tamanho: <b style="color:var(--navy-ink)">${esc(x.size)}</b></div>`:''}<div class="pr">${BRL.format(x.p.preco)}</div><div class="q"><button onclick="setQtyCart('${x.p.id}',${sk(x.size)},${x.qty-1})">−</button><span>${x.qty}</span><button onclick="setQtyCart('${x.p.id}',${sk(x.size)},${x.qty+1})">+</button></div></div><button class="rm" onclick="setQtyCart('${x.p.id}',${sk(x.size)},0)">remover</button></div>`).join('');
-  h+=`<div class="capbar"><div class="lab"><span>${boxes>1?boxes+' envios':'Seu pedido'}</span><span class="${over?'warn':''}">US$${usd.toFixed(0)} / US$${lim*boxes}</span></div><div class="track"><div class="fill ${over?'warn':''}" style="width:${pct}%"></div></div>${over?`<div class="hint">⚠️ Passou de US$${lim} por envio — dividimos em ${boxes} envios (frete ×${boxes}). Tire itens pra voltar a 1 envio.</div>`:`<div class="hint">Cada envio leva até US$${lim} em produtos, isento de imposto de importação.</div>`}</div>`;
-  const fpi=frete/qty;let trg;
-  if(qty===1){trg=`🎯 Adicione mais 1 produto no pedido e o frete por item <b>cai pela metade</b>!`;}
-  else{trg=`🎉 Frete dividido em ${qty} itens: só <b>${BRL.format(fpi)}</b> por produto!`;}
-  h+=`<div class="frete-box"><div class="big">🚚 Frete internacional: ${BRL.format(frete)} ${boxes>1?'('+boxes+' envios)':'por envio'}</div><div class="sub">O frete é cobrado por envio, não por item. Quanto mais produtos você junta (até US$${lim}), mais barato fica por produto.</div><div class="trg">${trg}</div></div>`;
+  h+=`<div class="capbar"><div class="lab"><span>Seu pedido</span><span>${qty} ${qty===1?'item':'itens'}</span></div><div class="track"><div class="fill" style="width:${Math.min(100,qty*25)}%"></div></div><div class="hint">🇺🇸 Tudo enviado dos EUA numa só compra — imposto e frete já inclusos.</div></div>`;
+  h+=`<div class="frete-box"><div class="big">✅ Preço final — frete e imposto já inclusos</div><div class="sub">Você não paga nada a mais na entrega. ${qty===1?'Junte mais roupinhas no mesmo pedido e aproveite a viagem da caixa. 🛒':'Boa! Vários itens numa só compra. 🎉'}</div></div>`;
   body.innerHTML=h;
-  foot.innerHTML=`<div class="row"><span>Produtos (${qty})</span><b>${BRL.format(prod)}</b></div><div class="row"><span>Frete internacional</span><b>${BRL.format(frete)}</b></div><div class="row tot"><span>Total</span><span>${BRL.format(total)}</span></div><button class="go" onclick="cartCheckout()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24z"/></svg> Finalizar no WhatsApp</button><button onclick="closeCart()" style="width:100%;margin-top:9px;background:#fff;border:1.5px solid var(--surface-2);color:var(--navy-ink);font-weight:700;padding:11px;border-radius:10px;font-size:14px;cursor:pointer">← Continuar comprando</button><p class="hint" style="text-align:center;margin:8px 0 0;font-size:11.5px;color:var(--muted)">Imposto incluso · entrega 10–15 dias úteis</p>`;
+  foot.innerHTML=`<div class="row"><span>Produtos (${qty})</span><b>${BRL.format(prod)}</b></div><div class="row tot"><span>Total</span><span>${BRL.format(total)}</span></div><button class="go" onclick="cartCheckout()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24z"/></svg> Finalizar no WhatsApp</button><button onclick="closeCart()" style="width:100%;margin-top:9px;background:#fff;border:1.5px solid var(--surface-2);color:var(--navy-ink);font-weight:700;padding:11px;border-radius:10px;font-size:14px;cursor:pointer">← Continuar comprando</button><p class="hint" style="text-align:center;margin:8px 0 0;font-size:11.5px;color:var(--muted)">Frete e imposto inclusos · entrega 10–15 dias úteis</p>`;
 }
 function cartCheckout(){
   const items=cartItems();if(!items.length){toast('Seu pedido está vazio.');return;}
@@ -731,7 +728,7 @@ function cartCheckout(){
   const boxes=cartBoxes(),frete=cartFrete(),prod=cartProd(),total=cartTotal();
   let m=`Olá! Montei meu pedido de importação pela IA USA 🇺🇸🛒\n\n`;
   items.forEach((x,i)=>{m+=`${i+1}. ${x.p.nome}${x.size?` (Tam: ${x.size})`:''} — ${x.qty}x — ${BRL.format(x.p.preco*x.qty)}\n`;});
-  m+=`\nProdutos: ${BRL.format(prod)}\nFrete internacional: ${BRL.format(frete)}${boxes>1?` (${boxes} envios)`:''}\n*Total: ${BRL.format(total)}* (imposto incluso)\nEntrega: 10 a 15 dias úteis.\n\nPode confirmar a disponibilidade e preparar meu pagamento? 🙏`;
+  m+=`\n*Total: ${BRL.format(total)}* (frete e imposto já inclusos)\nEntrega: 10 a 15 dias úteis.\n\nPode confirmar a disponibilidade e preparar meu pagamento? 🙏`;
   items.forEach(x=>{const cb=+x.p.custo_brl||0;db.from('pedidos').insert({produto_id:x.p.id,produto_nome:x.p.nome,asin:x.p.asin||null,tamanho:x.size||null,qtd:x.qty,valor:x.p.preco*x.qty,frete:0,total:x.p.preco*x.qty,custo_brl:cb,lucro:Math.round((x.p.preco-cb)*x.qty*100)/100}).then(()=>{});});
   window.open(`https://wa.me/${n}?text=${encodeURIComponent(m)}`,'_blank');
 }
