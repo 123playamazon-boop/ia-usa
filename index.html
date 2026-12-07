@@ -397,7 +397,6 @@ footer{margin-top:40px;background:var(--navy);color:#b8c8d9;font-size:13px}
         <h1>O <b>enxoval do seu bebê</b> com roupinhas originais dos Estados Unidos</h1>
         <p>Bodies, pijamas, conjuntos, macacões e meias das melhores marcas americanas — 100% originais, preço final em reais com imposto e frete, entrega rastreada em 10 a 15 dias.</p>
       </div>
-      <img class="bannertop" src="assets/banner-garantia.jpg" alt="Tripla Garantia Blindada — chegou ou seu dinheiro de volta; original ou seu dinheiro de volta; rastreio do início ao fim">
       <div class="trust">
         <div class="t"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7"/></svg></span><div><b>100% originais</b><span>Comprados com nota</span></div></div>
         <div class="t"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="6" width="15" height="12" rx="1"/><path d="M16 9h4l3 3v5h-7"/><circle cx="6" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg></span><div><b>Entrega rastreada</b><span>10 a 15 dias</span></div></div>
@@ -564,7 +563,7 @@ function renderShelves(){
   const _s=cats().map(c=>{let prods=PRODUTOS.filter(p=>p.categoria===c);if(!prods.length)return '';const _o=SUBORDER[c];if(_o){const _r=s=>{const i=_o.indexOf(s);return i<0?99:i;};prods=prods.slice().sort((a,b)=>_r(a.subcategoria||'Outros')-_r(b.subcategoria||'Outros'));}
     const _shown=prods.slice(0,12);
     return `<section class="shelf"><div class="shelf-h"><h2>${esc(c)}</h2>${prods.length>2?`<a onclick="pickCat('${c.replace(/'/g,"\\'")}')">Ver todos ›</a>`:''}</div><div class="rail">${_shown.map(cardHtml).join('')}</div></section>`;}).filter(Boolean);
-  const _mb='<div class=\"midbanner\" onclick=\"waGeral()\"><img src=\"assets/banner-hero.jpg\" alt=\"Produtos originais dos EUA — fale com nosso time\" loading=\"lazy\"></div>';if(_s.length>=3)_s.splice(Math.floor(_s.length/2),0,_mb);
+  /* banner promocional generico removido (loja nichada em bebe) */
   if(!_s.length){el.innerHTML='<div class="empty">Nenhum produto ativo.</div>';return;}
   /* Render progressivo: pinta as primeiras prateleiras na hora e monta o resto em blocos,
      pra não travar o navegador interno do Facebook/Instagram (CPU fraca) ao montar tudo de uma vez. */
