@@ -473,7 +473,7 @@ document.addEventListener('keydown',e=>{if(!document.getElementById('zoomov')?.c
 (function(){let sx=0,sy=0,st=0;const ov=()=>document.getElementById('zoomov');document.addEventListener('touchstart',e=>{if(!ov()?.classList.contains('on')||_zed)return;const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();},{passive:true});document.addEventListener('touchend',e=>{if(!ov()?.classList.contains('on')||_zed)return;const t=e.changedTouches[0];const dx=t.clientX-sx,dy=t.clientY-sy;if(Date.now()-st<600&&Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4){zoomNav(dx<0?1:-1);}},{passive:true});})();
 function ph(nm){return 'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect width='300' height='300' fill='#f4f6f9'/><text x='150' y='150' font-family='sans-serif' font-size='110' fill='#c6ccd4' text-anchor='middle' dominant-baseline='central'>${(nm||'?').trim()[0]||'?'}</text></svg>`);}
 window.imgErr=function(el,nm){el.onerror=null;el.src=ph(nm);};
-const CAT_ORDER=['Suplementos','Eletrônicos','Beleza','Bonés','Mochilas','Disney','Bebê','Lingerie','Meias','Perfumes','Colecionáveis','Gaming','Brinquedos','Beleza Premium','Cozinha','Papelaria','Esportes','Pet','Alimentos','Casa','Saúde'];
+const CAT_ORDER=['Bodies','Conjuntos','Pijamas','Macacões','Vestidos','Calças & Leggings','Tops','Roupinhas','Meias'];
 // Ordem preferida das subcategorias (o que vende mais aparece primeiro). Sem entrada = ordena por quantidade.
 const SUBORDER={'Eletrônicos':['Capas & Acessórios','Carregadores & Power Banks','Áudio & Fones','Casa Inteligente','Alexa & Echo','Câmeras & Segurança']};
 // Categorias de vestuário/íntimo: tamanho obrigatório, confirmado no site antes do WhatsApp
