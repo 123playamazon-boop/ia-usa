@@ -5,14 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>IA USA — Enxoval e Roupinhas de Bebê dos EUA</title>
 <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","z7cf563g3a");</script>
-<!-- META PIXEL: cole o ID do Pixel (do gestor) entre as aspas abaixo e pronto. Vazio = Pixel desligado, nada dispara. -->
-<script>window.META_PIXEL_ID="";</script>
+<!-- META PIXEL (browser) + CAPI (server-side via Supabase), com dedup por event_id -->
+<script>window.META_PIXEL_ID="29278095865193378";window.META_CAPI_URL="https://qfxemysisbyqevxfihvd.supabase.co/functions/v1/meta-capi";</script>
 <script>
+function _ck(n){try{return (document.cookie.match('(^|;)\\s*'+n+'\\s*=\\s*([^;]+)')||[])[2]||''}catch(e){return ''}}
+function _eid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,10)}
+function _capi(ev,data,id){try{if(!window.META_PIXEL_ID||!window.META_CAPI_URL)return;fetch(window.META_CAPI_URL,{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({event_name:ev,event_id:id,url:location.href,custom_data:data||{},fbp:_ck('_fbp'),fbc:_ck('_fbc'),ua:navigator.userAgent})}).catch(function(){})}catch(e){}}
 (function(){ if(!window.META_PIXEL_ID) return;
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init',window.META_PIXEL_ID); fbq('track','PageView');
+  fbq('init',window.META_PIXEL_ID);
+  var _id=_eid(); fbq('track','PageView',{},{eventID:_id}); _capi('PageView',{},_id);
 })();
-window.fbTrack=function(ev,data){try{if(window.META_PIXEL_ID&&window.fbq){fbq('track',ev,data||{});}}catch(e){}};
+window.fbTrack=function(ev,data){try{if(!window.META_PIXEL_ID)return;var id=_eid();if(window.fbq)fbq('track',ev,data||{},{eventID:id});_capi(ev,data||{},id);}catch(e){}};
 </script>
 <meta name="description" content="Enxoval e roupinhas de bebê originais dos Estados Unidos (Carter's e outras marcas). Bodies, pijamas, conjuntos, macacões e meias — preço final em reais, imposto e frete inclusos, entrega rastreada em 10 a 15 dias.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
