@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>IA USA — Enxoval e Roupinhas de Bebê dos EUA</title>
 <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","z7cf563g3a");</script>
+<!-- META PIXEL: cole o ID do Pixel (do gestor) entre as aspas abaixo e pronto. Vazio = Pixel desligado, nada dispara. -->
+<script>window.META_PIXEL_ID="";</script>
+<script>
+(function(){ if(!window.META_PIXEL_ID) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init',window.META_PIXEL_ID); fbq('track','PageView');
+})();
+window.fbTrack=function(ev,data){try{if(window.META_PIXEL_ID&&window.fbq){fbq('track',ev,data||{});}}catch(e){}};
+</script>
 <meta name="description" content="Enxoval e roupinhas de bebê originais dos Estados Unidos (Carter's e outras marcas). Bodies, pijamas, conjuntos, macacões e meias — preço final em reais, imposto e frete inclusos, entrega rastreada em 10 a 15 dias.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
@@ -675,7 +684,8 @@ function goWhats(e,origem){
   db.from('pedidos').insert({produto_id:cur.id,produto_nome:cur.nome,asin:cur.asin||null,tamanho:curSize,qtd:curQty,valor:total,frete:0,total,custo_brl:cb,lucro,cliente_nome:name||null,cliente_cidade:city||null}).then(()=>{});
   logEvento('whatsapp',cur&&cur.id);window.open(`https://wa.me/${n}?text=${encodeURIComponent(m)}`,'_blank');return false;
 }
-function logEvento(tipo,pid){try{fetch(SUPABASE_URL+'/rest/v1/eventos',{method:'POST',keepalive:true,headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({tipo:tipo,produto_id:pid||null})}).catch(()=>{});}catch(e){}}
+function logEvento(tipo,pid){try{fetch(SUPABASE_URL+'/rest/v1/eventos',{method:'POST',keepalive:true,headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({tipo:tipo,produto_id:pid||null})}).catch(()=>{});}catch(e){}
+  try{if(window.fbTrack){var _p=pid?(PRODUTOS||[]).find(function(x){return x.id===pid;}):null;if(tipo==='view'){window.fbTrack('ViewContent',_p?{content_ids:[_p.id],content_name:_p.nome,content_type:'product',value:_p.preco,currency:'BRL'}:{});}else if(tipo==='whatsapp'){window.fbTrack('InitiateCheckout',_p?{content_ids:[_p.id],content_name:_p.nome,content_type:'product',value:_p.preco,currency:'BRL',num_items:1}:{currency:'BRL'});}}}catch(e){}}
 
 /* ===== CARRINHO / CAIXA (frete por caixa, gatilho de AOV) ===== */
 let CART=[];
