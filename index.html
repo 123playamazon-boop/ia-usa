@@ -515,7 +515,9 @@ function updateFooterCo(){document.getElementById('footCo').textContent=`${CONFI
 function img(p){return (p.photos&&p.photos[0])||p.capa||ph(p.nome);}
 function descPct(p){return (p.preco_de&&p.preco_de>p.preco)?Math.round((1-p.preco/p.preco_de)*100):0;}
 function waNum(){return (CONFIG.whatsapp||'').replace(/\D/g,'');}
-function waGeral(){logEvento('whatsapp');const n=waNum();if(!n){toast('WhatsApp não configurado.');return;}window.open(`https://wa.me/${n}?text=${encodeURIComponent('Olá! Vim pela loja IA USA e quero tirar uma dúvida. 🙂')}`,'_blank');}
+/* Handoff robusto pro WhatsApp: tenta nova aba; se o popup for bloqueado (navegador interno do IG/FB/Chrome Custom Tab), navega na mesma aba. */
+function goWa(url){var w=null;try{w=window.open(url,'_blank');}catch(e){}if(!w||w.closed||typeof w.closed==='undefined'){try{location.href=url;}catch(e){}}}
+function waGeral(){logEvento('whatsapp');const n=waNum();if(!n){toast('WhatsApp não configurado.');return;}goWa(`https://wa.me/${n}?text=${encodeURIComponent('Olá! Vim pela loja IA USA e quero tirar uma dúvida. 🙂')}`);}
 
 /* ===== VIEWS ===== */
 const VIEWS=['loja','produto','info','painel'];
@@ -587,7 +589,7 @@ function renderShelves(){
   _step();
 }
 function onBusca(){termoBusca=(document.getElementById('busca').value||'').toLowerCase().trim();setView('loja');renderShelves();}
-function searchAI(){logEvento('whatsapp');const n=waNum();if(!n){toast('WhatsApp não configurado.');return;}const t=(document.getElementById('busca').value||'').trim();const msg=t?`Olá! Quero importar dos EUA: *${t}*. Vocês conseguem achar e me passar o preço final em reais? 🙂`:'Olá! Quero importar um produto dos EUA pela IA USA. Pode me ajudar a achar? 🙂';window.open(`https://wa.me/${n}?text=${encodeURIComponent(msg)}`,'_blank');}
+function searchAI(){logEvento('whatsapp');const n=waNum();if(!n){toast('WhatsApp não configurado.');return;}const t=(document.getElementById('busca').value||'').trim();const msg=t?`Olá! Quero importar dos EUA: *${t}*. Vocês conseguem achar e me passar o preço final em reais? 🙂`:'Olá! Quero importar um produto dos EUA pela IA USA. Pode me ajudar a achar? 🙂';goWa(`https://wa.me/${n}?text=${encodeURIComponent(msg)}`);}
 
 /* ===== PRODUCT PAGE ===== */
 let cur=null,curSize=null,curQty=1,curFotos=[];
@@ -686,7 +688,7 @@ function goWhats(e,origem){
   if(!n){toast('WhatsApp não configurado.');return false;}
   const cb=custoBrl(cur), lucro=Math.round((cur.preco-cb)*curQty*100)/100;
   db.from('pedidos').insert({produto_id:cur.id,produto_nome:cur.nome,asin:cur.asin||null,tamanho:curSize,qtd:curQty,valor:total,frete:0,total,custo_brl:cb,lucro,cliente_nome:name||null,cliente_cidade:city||null}).then(()=>{});
-  logEvento('whatsapp',cur&&cur.id);window.open(`https://wa.me/${n}?text=${encodeURIComponent(m)}`,'_blank');return false;
+  logEvento('whatsapp',cur&&cur.id);goWa(`https://wa.me/${n}?text=${encodeURIComponent(m)}`);return false;
 }
 function logEvento(tipo,pid){try{fetch(SUPABASE_URL+'/rest/v1/eventos',{method:'POST',keepalive:true,headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({tipo:tipo,produto_id:pid||null})}).catch(()=>{});}catch(e){}
   try{if(window.fbTrack){var _p=pid?(PRODUTOS||[]).find(function(x){return x.id===pid;}):null;if(tipo==='view'){window.fbTrack('ViewContent',_p?{content_ids:[_p.id],content_name:_p.nome,content_type:'product',value:_p.preco,currency:'BRL'}:{});}else if(tipo==='whatsapp'){window.fbTrack('InitiateCheckout',_p?{content_ids:[_p.id],content_name:_p.nome,content_type:'product',value:_p.preco,currency:'BRL',num_items:1}:{currency:'BRL'});}}}catch(e){}}
@@ -730,7 +732,7 @@ function cartCheckout(){
   items.forEach((x,i)=>{m+=`${i+1}. ${x.p.nome}${x.size?` (Tam: ${x.size})`:''} — ${x.qty}x — ${BRL.format(x.p.preco*x.qty)}\n`;});
   m+=`\n*Total: ${BRL.format(total)}* (frete e imposto já inclusos)\nEntrega: 10 a 15 dias úteis.\n\nPode confirmar a disponibilidade e preparar meu pagamento? 🙏`;
   items.forEach(x=>{const cb=+x.p.custo_brl||0;db.from('pedidos').insert({produto_id:x.p.id,produto_nome:x.p.nome,asin:x.p.asin||null,tamanho:x.size||null,qtd:x.qty,valor:x.p.preco*x.qty,frete:0,total:x.p.preco*x.qty,custo_brl:cb,lucro:Math.round((x.p.preco-cb)*x.qty*100)/100}).then(()=>{});});
-  window.open(`https://wa.me/${n}?text=${encodeURIComponent(m)}`,'_blank');
+  goWa(`https://wa.me/${n}?text=${encodeURIComponent(m)}`);
 }
 
 /* ===== INFO PAGES ===== */
@@ -821,7 +823,7 @@ function openInfo(key){
   </div>`;
   setView('info');window.scrollTo(0,0);
 }
-function trackGo(){const v=(document.getElementById('trk')?.value||'').trim();logEvento('whatsapp');const n=waNum();if(!n){toast('WhatsApp não configurado.');return;}const msg=v?`Olá! Quero saber o status do meu pedido. Referência: ${v}`:'Olá! Quero rastrear o status do meu pedido. 🙂';window.open(`https://wa.me/${n}?text=${encodeURIComponent(msg)}`,'_blank');}
+function trackGo(){const v=(document.getElementById('trk')?.value||'').trim();logEvento('whatsapp');const n=waNum();if(!n){toast('WhatsApp não configurado.');return;}const msg=v?`Olá! Quero saber o status do meu pedido. Referência: ${v}`:'Olá! Quero rastrear o status do meu pedido. 🙂';goWa(`https://wa.me/${n}?text=${encodeURIComponent(msg)}`);}
 
 /* ===== PANEL ===== */
 function renderPanel(){const el=document.getElementById('plist');if(!PRODUTOS.length){el.innerHTML='<div class="empty">Nenhum produto.</div>';return;}
