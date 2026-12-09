@@ -379,7 +379,7 @@ footer{margin-top:40px;background:var(--navy);color:#b8c8d9;font-size:13px}
     <button class="menu-btn" onclick="openMenu()" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     <div class="logo" onclick="goHome()"><img class="logo-img" src="assets/logo.png" alt="IA USA — Importações dos EUA"></div>
     <div class="search"><input id="busca" placeholder="Buscar produto dos EUA…" oninput="onBusca()"><button onclick="onBusca()" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button></div>
-    <div class="wa-top" onclick="waGeral()"><span class="ic"><svg viewBox="0 0 24 24" fill="#25D366"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24z"/></svg></span><span class="lbl">Atendimento<b>no WhatsApp</b></span></div>
+    <a class="wa-top" href="https://wa.me/13054948478?text=Oi!%20Quero%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20enxoval%20de%20beb%C3%AA%20%F0%9F%91%B6" onclick="logEvento('whatsapp')" style="text-decoration:none;color:inherit"><span class="ic"><svg viewBox="0 0 24 24" fill="#25D366"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24z"/></svg></span><span class="lbl">Atendimento<b>no WhatsApp</b></span></a>
   </div>
   <div class="deliverbar"><div class="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg> <span>Enviado de <b style="color:#fff">Miami, Flórida</b> · chega ao Brasil em 10 a 15 dias úteis, com rastreio</span></div></div>
   <div class="mcats"><div class="in scrollx" id="mcats"></div></div>
@@ -417,7 +417,7 @@ footer{margin-top:40px;background:var(--navy);color:#b8c8d9;font-size:13px}
         <div class="t"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><div><b>Preço final em R$</b><span>Imposto e frete inclusos</span></div></div>
         <div class="t"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg></span><div><b>Compra protegida</b><span>Não chegou? Reembolso</span></div></div>
       </div>
-      <a onclick="waGeral()" style="display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 2px;padding:15px 18px;background:#25D366;color:#fff;border-radius:14px;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 6px 18px rgba(37,211,102,.35);text-decoration:none;line-height:1.2">
+      <a href="https://wa.me/13054948478?text=Oi!%20Quero%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20enxoval%20de%20beb%C3%AA%20%F0%9F%91%B6" onclick="logEvento('whatsapp')" style="display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 2px;padding:15px 18px;background:#25D366;color:#fff;border-radius:14px;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 6px 18px rgba(37,211,102,.35);text-decoration:none;line-height:1.2">
         <svg viewBox="0 0 24 24" fill="#fff" style="width:24px;height:24px;flex:0 0 auto"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24z"/></svg>
         Falar com um atendente no WhatsApp</a>
       <div id="shelves"><div class="loading">Carregando catálogo…</div></div>
@@ -429,7 +429,7 @@ footer{margin-top:40px;background:var(--navy);color:#b8c8d9;font-size:13px}
         <span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg> Compra 100% protegida</span></div>
       <div><h5>Institucional</h5><a onclick="openInfo('quem')">Quem somos</a><a onclick="openInfo('como')">Como funciona</a><a onclick="openInfo('entrega')">Política de entrega</a></div>
       <div><h5>Ajuda</h5><a onclick="openInfo('rastreio')">Rastrear pedido</a><a onclick="openInfo('trocas')">Trocas e reembolsos</a><a onclick="openInfo('faq')">Perguntas frequentes</a></div>
-      <div><h5>Contato</h5><a onclick="openInfo('contato')">Fale conosco</a><a onclick="waGeral()">WhatsApp</a><a onclick="openInfo('contato')">Miami, FL · EUA</a></div>
+      <div><h5>Contato</h5><a onclick="openInfo('contato')">Fale conosco</a><a href="https://wa.me/13054948478?text=Oi!%20Quero%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20enxoval%20de%20beb%C3%AA%20%F0%9F%91%B6" onclick="logEvento('whatsapp')">WhatsApp</a><a onclick="openInfo('contato')">Miami, FL · EUA</a></div>
     </div>
     <div class="foot-bot"><div class="in"><span id="footCo">IA USA — Importação dos EUA. Empresa sediada em Miami, Flórida.</span><span>Preços com imposto e frete inclusos.</span></div></div>
   </footer>
@@ -457,7 +457,7 @@ footer{margin-top:40px;background:var(--navy);color:#b8c8d9;font-size:13px}
   <div class="pcard"><h3>Produtos no catálogo</h3><div class="plist" id="plist"></div></div>
 </main>
 
-<button class="wafab" onclick="waGeral()" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24z"/></svg><span class="wl">Tirar dúvida</span></button>
+<a class="wafab" href="https://wa.me/13054948478?text=Oi!%20Quero%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20enxoval%20de%20beb%C3%AA%20%F0%9F%91%B6" onclick="logEvento('whatsapp')" aria-label="Falar no WhatsApp" style="text-decoration:none"><svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24z"/></svg><span class="wl">Tirar dúvida</span></a>
 <button class="cartfab" id="cartFab" onclick="openCart()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 002 1.6h9.7a2 2 0 002-1.6L23 6H6"/></svg> Meu pedido <span class="cnt" id="cartCnt">0</span></button>
 <div class="cart-bg" id="cartBg" onclick="closeCart()"></div>
 <aside class="cart" id="cartDrawer">
@@ -516,7 +516,7 @@ function img(p){return (p.photos&&p.photos[0])||p.capa||ph(p.nome);}
 function descPct(p){return (p.preco_de&&p.preco_de>p.preco)?Math.round((1-p.preco/p.preco_de)*100):0;}
 function waNum(){return (CONFIG.whatsapp||'').replace(/\D/g,'');}
 /* Handoff robusto pro WhatsApp: tenta nova aba; se o popup for bloqueado (navegador interno do IG/FB/Chrome Custom Tab), navega na mesma aba. */
-function goWa(url){var w=null;try{w=window.open(url,'_blank');}catch(e){}if(!w||w.closed||typeof w.closed==='undefined'){try{location.href=url;}catch(e){}}}
+function goWa(url){try{location.href=url;}catch(e){try{window.open(url,'_blank');}catch(_){}}}
 function waGeral(){logEvento('whatsapp');const n=waNum();if(!n){toast('WhatsApp não configurado.');return;}goWa(`https://wa.me/${n}?text=${encodeURIComponent('Olá! Vim pela loja IA USA e quero tirar uma dúvida. 🙂')}`);}
 
 /* ===== VIEWS ===== */
@@ -801,7 +801,7 @@ function infoContent(key){
       ['De onde os produtos são enviados?','Da nossa operação em Miami, Flórida. Compramos e conferimos nos EUA antes de despachar para o Brasil.']]},
     contato:{t:'Contato',s:'Fale com a gente. Atendimento humano, de pessoa para pessoa.',h:`
       <div class="contact-grid">
-        <div class="cc"><div class="ic"><svg viewBox="0 0 24 24" fill="#25D366"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24z"/></svg></div><b>WhatsApp</b>${wa?`<a onclick="waGeral()">Chamar no WhatsApp</a>`:`<span>Em breve</span>`}</div>
+        <div class="cc"><div class="ic"><svg viewBox="0 0 24 24" fill="#25D366"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24z"/></svg></div><b>WhatsApp</b>${wa?`<a href="https://wa.me/13054948478?text=Oi!%20Quero%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20enxoval%20de%20beb%C3%AA%20%F0%9F%91%B6" onclick="logEvento('whatsapp')">Chamar no WhatsApp</a>`:`<span>Em breve</span>`}</div>
         <div class="cc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><b>E-mail</b>${email?`<a href="mailto:${esc(email)}">${esc(email)}</a>`:`<span>Atendimento pelo WhatsApp</span>`}</div>
         <div class="cc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><b>Onde estamos</b><span>Miami, Flórida — Estados Unidos</span></div>
       </div>
